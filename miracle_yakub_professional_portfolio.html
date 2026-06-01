@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miracle Yakub | Video & Content Specialist</title>
+    
+    <!-- Tailwind CSS for modern, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Inter for clean typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            light: '#f8fafc',
+                            primary: '#6366f1', // Indigo
+                            secondary: '#ec4899', // Pink
+                            accent: '#14b8a6', // Teal
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            -webkit-font-smoothing: antialiased;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Glassmorphism for sticky nav */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Scroll reveal classes manipulated by JavaScript */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gradient text utility */
+        .text-gradient {
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Fancy background pattern */
+        .bg-pattern {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <header class="fixed w-full top-0 z-50 transition-all duration-300 glass-nav" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 bg-brand-primary text-white rounded-xl flex items-center justify-center font-bold text-xl group-hover:rotate-12 transition-transform shadow-lg shadow-indigo-500/30">
+                        M
+                    </div>
+                    <span class="font-bold text-xl tracking-tight">Miracle<span class="text-brand-primary">.</span></span>
+                </a>
+
+                <!-- Desktop Menu (Hidden on Mobile) -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#services" class="text-sm font-semibold text-slate-600 hover:text-brand-primary transition-colors">Services</a>
+                    <a href="#about" class="text-sm font-semibold text-slate-600 hover:text-brand-primary transition-colors">About</a>
+                    <a href="#contact" class="px-6 py-2.5 bg-brand-dark text-white rounded-full text-sm font-semibold hover:bg-brand-primary hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+                        Hire Me
+                    </a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" class="md:hidden flex flex-col justify-center items-center w-10 h-10 space-y-1.5 focus:outline-none z-50">
+                    <span class="w-6 h-0.5 bg-brand-dark transition-transform duration-300"></span>
+                    <span class="w-6 h-0.5 bg-brand-dark transition-opacity duration-300"></span>
+                    <span class="w-6 h-0.5 bg-brand-dark transition-transform duration-300"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white/98 backdrop-blur-md z-40 transform translate-x-full transition-transform duration-500 ease-in-out md:hidden flex flex-col justify-center items-center">
+            <nav class="flex flex-col items-center gap-8">
+                <a href="#services" class="mobile-link text-2xl font-bold text-brand-dark hover:text-brand-primary transition-colors">Services</a>
+                <a href="#about" class="mobile-link text-2xl font-bold text-brand-dark hover:text-brand-primary transition-colors">About</a>
+                <a href="#contact" class="mobile-link mt-4 px-8 py-4 bg-brand-primary text-white rounded-full text-lg font-bold shadow-xl shadow-indigo-500/30">
+                    Contact Me
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 pb-12 overflow-hidden bg-pattern">
+        <!-- Abstract glowing orbs in background -->
+        <div class="absolute top-20 right-10 w-72 h-72 bg-purple-400 rounded-full mix-blend-multiply filter blur-[80px] opacity-40 animate-pulse-slow"></div>
+        <div class="absolute bottom-20 left-10 w-72 h-72 bg-indigo-400 rounded-full mix-blend-multiply filter blur-[80px] opacity-40 animate-pulse-slow" style="animation-delay: 2s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Text Content -->
+                <div class="text-center lg:text-left space-y-8 reveal active">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-sm border border-slate-200 text-sm font-medium text-slate-700">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        Available for freelance projects
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight">
+                        Crafting stories <br>
+                        that <span class="text-gradient">captivate.</span>
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        I am <strong class="text-brand-dark">Miracle Yakub</strong>. I specialize in professional video editing, persuasive copywriting, and cutting-edge AI video animation to elevate your brand.
+                    </p>
+                    
+                    <!-- Call to Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#contact" class="w-full sm:w-auto px-8 py-4 bg-brand-primary text-white rounded-xl font-bold hover:bg-indigo-600 transition-colors shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 group">
+                            Start a Project <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto px-8 py-4 bg-white text-brand-dark border border-slate-200 rounded-xl font-bold hover:border-brand-dark transition-colors flex items-center justify-center gap-2">
+                            Explore Services
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Visual (Desktop Only) -->
+                <div class="hidden lg:block relative reveal active animate-float">
+                    <div class="relative w-full aspect-square max-w-lg mx-auto">
+                        <!-- Decorative Glass Card -->
+                        <div class="absolute inset-0 bg-white/40 backdrop-blur-2xl rounded-3xl border border-white shadow-2xl overflow-hidden p-6 flex flex-col gap-4">
+                            <div class="flex items-center justify-between border-b border-slate-200/50 pb-4">
+                                <div class="flex gap-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                                </div>
+                                <span class="text-xs font-mono text-slate-400">creative_workspace.prproj</span>
+                            </div>
+                            <!-- Mock UI Elements -->
+                            <div class="flex-1 bg-slate-100 rounded-xl border border-slate-200 flex items-center justify-center relative overflow-hidden group">
+                                <i class="fas fa-play-circle text-5xl text-brand-primary opacity-80 group-hover:scale-110 transition-transform cursor-pointer"></i>
+                                <!-- Progress bar mock -->
+                                <div class="absolute bottom-4 left-4 right-4 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                    <div class="w-2/3 h-full bg-brand-secondary rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 h-24">
+                                <div class="bg-brand-primary/10 rounded-xl flex items-center justify-center text-brand-primary flex-col gap-1">
+                                    <i class="fas fa-pen-nib text-xl"></i>
+                                    <span class="text-xs font-bold">Copywriting</span>
+                                </div>
+                                <div class="bg-brand-accent/10 rounded-xl flex items-center justify-center text-brand-accent flex-col gap-1">
+                                    <i class="fas fa-robot text-xl"></i>
+                                    <span class="text-xs font-bold">AI Animation</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-brand-primary font-bold tracking-wider uppercase text-sm mb-2 block">My Expertise</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-6">Comprehensive digital creation.</h2>
+                <p class="text-lg text-slate-600">Delivering high-quality visual and written content tailored to your brand's unique voice and goals.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Service 1: Video Editing -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:border-indigo-300 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group reveal">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center text-brand-primary text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Video Editing</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Professional cutting, color grading, and dynamic effects to turn raw footage into engaging, scroll-stopping videos for any platform.
+                    </p>
+                </div>
+
+                <!-- Service 2: Content Writing -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:border-pink-300 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-pink-100 rounded-2xl flex items-center justify-center text-brand-secondary text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Content Writing</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Well-researched, SEO-friendly articles, blogs, and scripts designed to educate your audience and build brand authority.
+                    </p>
+                </div>
+
+                <!-- Service 3: Copywriting -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:border-teal-300 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center text-brand-accent text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Copywriting</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Persuasive, conversion-focused words for ads, landing pages, and emails that turn curious visitors into paying customers.
+                    </p>
+                </div>
+
+                <!-- Service 4: AI Animation -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:border-purple-300 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group reveal" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center text-purple-600 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">AI Video Animation</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Leveraging cutting-edge AI tools to create stunning, unique animations that tell your brand's story in a visually unforgettable way.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[2.5rem] p-8 md:p-16 shadow-xl border border-slate-100 reveal">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-6">Why work with me?</h2>
+                        <div class="space-y-4 text-slate-600 text-lg">
+                            <p>
+                                I don't just use tools; I tell stories. Whether I'm editing a corporate documentary, writing a sales page, or prompting an AI animation, my goal is the same: <strong>to capture attention and drive action.</strong>
+                            </p>
+                            <p>
+                                By combining visual expertise with a deep understanding of human psychology through copywriting, I offer a holistic approach to your content needs.
+                            </p>
+                        </div>
+                        <ul class="mt-8 space-y-3 font-medium text-brand-dark">
+                            <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i> Fast Turnaround Times</li>
+                            <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i> Clear Communication</li>
+                            <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i> High-End Final Deliverables</li>
+                        </ul>
+                    </div>
+                    <div class="relative">
+                        <!-- Abstract visual representation of skills -->
+                        <div class="aspect-[4/3] bg-slate-100 rounded-2xl overflow-hidden relative shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Creative Workspace" class="object-cover w-full h-full opacity-90 mix-blend-multiply">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-indigo-900/40 to-transparent"></div>
+                            
+                            <!-- Overlay badges -->
+                            <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur px-4 py-2 rounded-lg font-bold text-brand-dark text-sm shadow-lg">
+                                <i class="fas fa-star text-amber-400 mr-1"></i> Quality Driven
+                            </div>
+                            <div class="absolute top-4 right-4 bg-brand-primary text-white px-4 py-2 rounded-lg font-bold text-sm shadow-lg">
+                                <i class="fas fa-bolt mr-1"></i> Creative
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-brand-dark text-white relative overflow-hidden">
+        <!-- Background decorative elements -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand-primary/20 rounded-full filter blur-[100px]"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-secondary/20 rounded-full filter blur-[100px]"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="text-brand-accent font-bold tracking-wider uppercase text-sm mb-4 block reveal">Let's Connect</span>
+            <h2 class="text-4xl md:text-5xl font-bold mb-8 reveal">Ready to bring your vision to life?</h2>
+            <p class="text-xl text-slate-300 mb-12 max-w-2xl mx-auto reveal">
+                Reach out to me directly on your preferred platform. I'm currently accepting new projects and would love to discuss how I can help your brand grow.
+            </p>
+
+            <div class="grid sm:grid-cols-3 gap-6 reveal">
+                
+                <!-- WhatsApp Button -->
+                <a href="https://wa.me/2349112753751" target="_blank" class="flex flex-col items-center justify-center p-8 bg-white/5 border border-white/10 rounded-3xl hover:bg-[#25D366] hover:border-[#25D366] transition-all duration-300 group">
+                    <i class="fab fa-whatsapp text-5xl mb-4 text-[#25D366] group-hover:text-white transition-colors"></i>
+                    <h3 class="text-xl font-bold group-hover:text-white">WhatsApp</h3>
+                    <p class="text-sm text-slate-400 mt-2 group-hover:text-white/80">0911 275 3751</p>
+                </a>
+
+                <!-- Telegram Button -->
+                <a href="https://t.me/+2349112753751" target="_blank" class="flex flex-col items-center justify-center p-8 bg-white/5 border border-white/10 rounded-3xl hover:bg-[#0088cc] hover:border-[#0088cc] transition-all duration-300 group">
+                    <i class="fab fa-telegram text-5xl mb-4 text-[#0088cc] group-hover:text-white transition-colors"></i>
+                    <h3 class="text-xl font-bold group-hover:text-white">Telegram</h3>
+                    <p class="text-sm text-slate-400 mt-2 group-hover:text-white/80">0911 275 3751</p>
+                </a>
+
+                <!-- Email Button -->
+                <a href="mailto:miracleyakub2@gmail.com" class="flex flex-col items-center justify-center p-8 bg-white/5 border border-white/10 rounded-3xl hover:bg-brand-primary hover:border-brand-primary transition-all duration-300 group">
+                    <i class="fas fa-envelope text-5xl mb-4 text-brand-primary group-hover:text-white transition-colors"></i>
+                    <h3 class="text-xl font-bold group-hover:text-white">Email</h3>
+                    <p class="text-sm text-slate-400 mt-2 group-hover:text-white/80">Send a message</p>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-white/10 py-8 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <a href="#" class="flex items-center justify-center gap-2 mb-6">
+                <div class="w-8 h-8 bg-brand-primary text-white rounded-lg flex items-center justify-center font-bold text-sm">
+                    M
+                </div>
+                <span class="font-bold text-lg tracking-tight text-white">Miracle<span class="text-brand-primary">.</span></span>
+            </a>
+            <p class="text-slate-400 text-sm">
+                &copy; <span id="year"></span> Miracle Yakub. All rights reserved. <br>
+                Professional Video Editing • Copywriting • AI Animation
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const spans = btn.getElementsByTagName('span');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                // Open Menu
+                menu.classList.remove('translate-x-full');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+                // Animate hamburger to X
+                spans[0].classList.add('rotate-45', 'translate-y-2');
+                spans[1].classList.add('opacity-0');
+                spans[2].classList.add('-rotate-45', '-translate-y-2');
+            } else {
+                // Close Menu
+                menu.classList.add('translate-x-full');
+                document.body.style.overflow = 'auto'; // Enable scrolling
+                // Revert hamburger
+                spans[0].classList.remove('rotate-45', 'translate-y-2');
+                spans[1].classList.remove('opacity-0');
+                spans[2].classList.remove('-rotate-45', '-translate-y-2');
+            }
+        }
+
+        btn.addEventListener('click', toggleMenu);
+
+        // Close mobile menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if(isMenuOpen) toggleMenu();
+            });
+        });
+
+        // Scroll Reveal Animation Logic (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Optional: Stop observing once revealed
+                    observer.unobserve(entry.target); 
+                }
+            });
+        };
+
+        const revealOptions = {
+            threshold: 0.15, // Trigger when 15% of element is visible
+            rootMargin: "0px 0px -50px 0px" // Trigger slightly before it hits the bottom
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+
+        revealElements.forEach(el => {
+            // Check if element is already active (like hero section on load)
+            if(!el.classList.contains('active')) {
+                revealObserver.observe(el);
+            }
+        });
+    </script>
+</body>
+</html>
